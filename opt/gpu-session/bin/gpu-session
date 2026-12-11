@@ -200,6 +200,10 @@ if [ "\$__quattro_gpu_target" = "rtx3070" ]; then
   export NVD_BACKEND="direct"
   export VK_DRIVER_FILES="/usr/share/vulkan/icd.d/nvidia_icd.json"
   unset VDPAU_DRIVER
+  # Omarchy sets HYPRLAND_EGL_NO_MODIFIERS=1 whenever a GFX6-8 AMD card (RX 580)
+  # is present in the system; unset it on NVIDIA where disabling DMA-BUF modifiers
+  # breaks EGL/Wayland rendering (bar, wallpaper, shell).
+  unset HYPRLAND_EGL_NO_MODIFIERS
 else
   export QUATTRO_GPU_SESSION="rx580"
   __quattro_drm_dev="\$(readlink -f "$RX580_BY_PATH" 2>/dev/null || true)"
